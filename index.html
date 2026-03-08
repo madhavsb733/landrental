@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet">
+  <title>Acres</title>
+  <style>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    body {
+      margin: 0;
+      background-color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .conth1 {
+      height: 95vh;
+      width: 95.1vw;
+      background-image: url('https://i.ibb.co/ZRs1qkvC/Picsart-25-04-05-19-48-03-516.jpg');
+      background-size: cover;
+      background-position: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px;
+      z-index: 10;
+      transform-origin: top left;
+      transition: transform 0.3s ease;
+      color: white;
+      overflow-y: hidden;
+    }
+
+    .conth1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      color: white;
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 900;
+      margin-top:30px;
+    }
+
+    .txt1 {
+      font-size: 40px;
+      position: absolute;
+      top: -3.3vh;
+      left: 10vw;
+    }
+
+    .txt2, .txt3, .txt4 {
+      font-size: 16px;
+      height: 30px;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      transition: border 0.3s ease;
+    }
+
+    .txt3 {
+      margin-left: 70px;
+    }
+
+    .txt4 {
+      margin-left: 70px;
+    }
+
+    .txt2:hover,
+    .txt3:hover,
+    .txt4:hover {
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .btn1, .btn2 {
+      height: 40px;
+      width: 120px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid white;
+      position: absolute;
+      top: 1.25vh;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .btn1 {
+      background-color: transparent;
+      left: 75vw;
+    }
+
+    .btn2 {
+      background-color: white;
+      left: 85vw;
+    }
+
+    .btn1:hover, .btn2:hover {
+      box-shadow: 0 0 10px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar {
+      height: 70px;
+      width: 100%;
+      background-color: transparent;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .txln {
+      font-size: 20px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .txsu {
+      font-size: 20px;
+      color: black;
+      font-weight: 900;
+    }
+
+    .txdi {
+      font-size: 20px;
+      color: black;
+      font-weight: 900;
+    }
+
+    .txh1 {
+      position: absolute;
+      top: 28vh;
+      text-align: center;
+    }
+
+    .txh2 {
+      position: absolute;
+      top: 58vh;
+      font-family: 'Itim', cursive;
+      text-align: center;
+    }
+
+    h3 {
+      font-size: 70px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    h4 {
+      font-family: 'Itim', cursive;
+      font-weight: 400;
+      font-size: 24px;
+      white-space: nowrap;
+    }
+
+    .btn3 {
+      height: 50px;
+      width: 200px;
+      background-color: white;
+      border: 4px solid white;
+      border-radius: 30px;
+      position: absolute;
+      top: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn3:hover {
+      box-shadow: 0 0 10px 8px rgba(0, 0, 0, 0.5);
+      transition: box-shadow 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="conth1" id="overlay">
+    <div class="navbar">
+      <h1 class="txt1">Acres</h1>
+      <h2 class="txt2">Home</h2>
+      <h2 class="txt3"><a href="about.html">About</a></h2>
+      <h2 class="txt4"><a href="contact.html">Contact</a></h2>
+      <div class="btn1">
+        <a href="login.html" class="txln">Log in</a>
+      </div>
+      <div class="btn2">
+        <a href="signup.html" class="txsu">Sign up</a>
+      </div>
+    </div>
+
+    <h3 class="txh1">
+      Where every Acre tells you a Story,<br>
+      <span>waiting for yours.....!</span>
+    </h3>
+    <h4 class="txh2">
+      Looking to sell or buy land? The area is designed as a place to find,<br>
+      <span>land for rent, sale...</span>
+    </h4>
+    <div class="btn3">
+      <a href="discover.html" class="txdi">Discover now</a>
+    </div>
+  </div>
+
+  <script>
+    function scaleOverlay() {
+      const overlay = document.getElementById('overlay');
+      const zoom = window.devicePixelRatio || 1;
+      const scale = Math.min(1, zoom);
+      overlay.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener('resize', scaleOverlay);
+    window.addEventListener('load', scaleOverlay);
+  </script>
+</body>
+</html>

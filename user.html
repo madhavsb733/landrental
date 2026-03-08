@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Lands - Acres</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f1f1;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1, h2 {
+      color: #2e7d32;
+    }
+    #name {
+      font-weight: 700;
+    }
+
+    .land-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 20px auto 50px auto;
+      text-align: left;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .card h2 {
+      font-size: 18px;
+      color: #1b5e20;
+      margin: 10px 0 5px;
+    }
+    .card h3 {
+      font-size: 14px;
+      color: #666;
+      margin: 0 0 10px 0;
+    }
+    .card p {
+      font-size: 14px;
+      color: #333;
+      margin: 4px 0;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #388e3c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome, <span id="name">User</span>!</h1>
+
+  <h2>Submitted Lands</h2>
+  <div id="submitted-lands" class="land-list">
+    <!-- Submitted lands cards will appear here -->
+  </div>
+
+  <h2>Rented Lands</h2>
+  <div id="rented-lands" class="land-list">
+    <!-- Rented lands cards will appear here -->
+  </div>
+
+  <script>
+    // Reusable function to render land cards in a given container
+    function renderLandCards(lands, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = ''; // Clear existing cards
+
+      if (!lands || lands.length === 0) {
+        container.innerHTML = '<p>No lands found.</p>';
+        return;
+      }
+
+      lands.forEach(land => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+
+        card.innerHTML = `
+          <img src="${land.image || 'https://via.placeholder.com/300x150?text=No+Image'}" alt="${land.title}">
+          <h2>${land.title}</h2>
+          <h3>${land.place || 'Unknown Place'}</h3>
+          <p>${land.description || ''}</p>
+          <p><strong>Price:</strong> ₹${land.price || 'N/A'}</p>
+          <p><strong>Years:</strong> ${land.time || 'N/A'}</p>
+          <a href="/land.html?id=${land.id}">View Details</a>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Fetch user data including lands and render on page
+    fetch('/user')
+      .then(res => {
+        if (!res.ok) {
+          // Redirect if not logged in
+          window.location.href = '/login.html';
+          throw new Error('Not logged in');
+        }
+        return res.json();
+      })
+      .then(userData => {
+        document.getElementById('name').textContent = userData.name || 'User';
+        renderLandCards(userData.submitted, 'submitted-lands');
+        renderLandCards(userData.rented, 'rented-lands');
+      })
+      .catch(err => {
+        console.error('Error loading user lands:', err);
+      });
+  </script>
+
+</body>
+</html>

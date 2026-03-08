@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <style>
+    body {
+      background-color: #e8f5e9;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+
+    .cont1 {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: left;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h2 {
+      margin: 10px 0 5px;
+      color: #388e3c;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .card form {
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .card button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background-color: #66bb6a;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .card button:hover {
+      background-color: #43a047;
+    }
+
+    .user-section {
+      margin-top: 40px;
+    }
+
+    .user-section h1 {
+      color: #2e7d32;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .user-card {
+      padding: 10px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .user-card h3 {
+      margin: 0;
+      color: #388e3c;
+    }
+
+    .user-card p {
+      color: #333;
+      margin: 5px 0;
+    }
+
+    h3{
+      color: #369b3b;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #44a349;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #388e3c;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Welcome back, Admin...</h1><br>
+  <h3>"The land is where our roots are. The children must be taught to feel and live in harmony with the Earth." <br>
+     <I>– Maria Montessori</I></h3><br>
+     <h1><u>Pending Land Submissions</u></h1><br>
+  <div class="cont1" id="pending"></div>
+  <button onclick="logout()">Logout</button>
+  <script>
+    fetch('/api/pending')
+      .then(res => res.json())
+      .then(lands => {
+        const div = document.getElementById('pending');
+        lands.forEach(land => {
+          div.innerHTML += `
+            <div class="card">
+              <img src="${land.image}" alt="Land Image">
+              <h2>${land.title}</h2>
+              <h2>${land.place || 'No Place Specified'}</h2>
+              <p>${land.description}</p>
+              <form action="/approve/${land.id}" method="POST"><button>Approve</button></form>
+              <form action="/reject/${land.id}" method="POST"><button>Reject</button></form>
+            </div>
+          `;
+        });
+      });
+
+      function logout() {
+      window.location.href = '/logout';
+    }
+  </script>
+</body>
+</html>

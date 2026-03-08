@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet">
+  <title>Acres</title>
+  <style>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    body {
+      margin: 0;
+      background-color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .conth1 {
+      height: 95vh;
+      width: 95.1vw;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      z-index: 10;
+      transform-origin: top left;
+      transition: transform 0.3s ease;
+      color: white;
+      overflow-y: hidden;
+      background-color: transparent;
+    }
+
+    .conth1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-image: url('https://i.ibb.co/ZRs1qkvC/Picsart-25-04-05-19-48-03-516.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px);
+      z-index: -2;
+    }
+
+    .conth1::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      color: white;
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 900;
+      margin-top: 30px;
+      color: black;
+      margin-bottom: 20px;
+    }
+
+    .sc1 {
+      height: 700px;
+      width: 500px;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+    }
+
+    .input-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      background-color: transparent;
+      border: 1px solid black;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .input-container label {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: gray;
+      transition: all 0.3s ease-in-out;
+      pointer-events: none;
+      background-color: white;
+      padding: 0 5px;
+    }
+
+    .input-field:focus + label,
+    .input-field:valid + label,
+    textarea:focus + label,
+    textarea:valid + label {
+      top: -8px;
+      left: 10px;
+      font-size: 14px;
+      color: black;
+    }
+
+    .input-field:focus {
+      border-color: red;
+      box-shadow: 0 0 6px rgba(0, 0, 255, 0.3);
+      outline: none;
+    }
+
+    .input-container textarea.input-field {
+      height: 100px;
+      padding-top: 20px;
+      resize: none;
+    }
+
+    button {
+      display: block;
+      margin: 0 auto;
+      width: 250px;
+      height: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(40,167,69,0.5);
+    }
+
+    button:hover {
+      background-color: #218838;
+      box-shadow: 0 6px 15px rgba(33,136,56,0.7);
+    } 
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .custom-file-upload {
+      display: block;
+      margin: 0 auto 20px;
+      width: 350px;
+      height: 50px;
+      line-height: 50px;
+      text-align: center;
+      cursor: pointer;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 3px 8px rgba(0,123,255,0.4);
+    }
+
+    .custom-file-upload:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="conth1" id="overlay">
+    <div class="sc1">
+      <h1>Submit Your Land</h1>
+      <form action="/submit" method="POST" enctype="multipart/form-data">
+        <div class="input-container">
+          <input type="text" name="title" class="input-field" required>
+          <label>Land Title</label>
+        </div>
+
+        <div class="input-container">
+          <input type="text" name="place" class="input-field" required>
+          <label>City</label>
+        </div>
+
+        <div class="input-container">
+          <input type="number" name="price" class="input-field" required>
+          <label>Price</label>
+        </div>
+
+        <div class="input-container">
+          <input type="number" name="time" class="input-field" required>
+          <label>No of years</label>
+        </div>
+
+        <div class="input-container">
+          <textarea name="description" class="input-field" required></textarea>
+          <label>Description</label>
+        </div>
+
+        <label for="file-upload" class="custom-file-upload">
+          Upload Image
+        </label>
+        <input id="file-upload" type="file" name="image" accept="image/*" required />
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+  <a href="main.html"><button>Back to home</button></a>
+    </div>
+</body>
+</html>

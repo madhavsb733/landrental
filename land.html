@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Land Details</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 10px;
+      background-color: #e8f5e9;
+      border-radius: 10px;
+    }
+    img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    h1 {
+      color: #2e7d32;
+    }
+    p {
+      font-size: 16px;
+      color: #333;
+    }
+    #rent-button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background-color: #21ca12;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #rent-button:disabled {
+      background-color: gray;
+      cursor: not-allowed;
+    }
+    #message {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <img id="land-image" src="" alt="Land Image" />
+  <h1 id="land-title"></h1>
+  <h3 id="land-place"></h3>
+  <h3 id="land-description"></h3>
+  <h3 id="land-time"></h3>
+  <h3 id="land-price"></h3>
+
+  <button id="rent-button">Rent This Land</button>
+  <p id="message"></p>
+
+  <script>
+    // Get land id from URL ?id=123
+    const params = new URLSearchParams(window.location.search);
+    const landId = params.get('id');
+
+    const landImage = document.getElementById('land-image');
+    const landTitle = document.getElementById('land-title');
+    const landPlace = document.getElementById('land-place');
+    const landDescription = document.getElementById('land-description');
+    const landPrice = document.getElementById('land-price');
+    const landTime = document.getElementById('land-time');
+    const rentButton = document.getElementById('rent-button');
+    const message = document.getElementById('message');
+
+    if (!landId) {
+      message.textContent = 'No land ID specified.';
+      rentButton.disabled = true;
+    } else {
+      fetch(`/api/land/${landId}`)
+        .then(res => {
+          if (!res.ok) throw new Error('Land not found');
+          return res.json();
+        })
+        .then(land => {
+          landImage.src = land.image;
+          landImage.alt = land.title;
+          landTitle.textContent =  land.title;
+          landPlace.textContent =  `Location : ${land.place}` || 'Unknown place';
+          landDescription.textContent =  `Description : ${land.description}`;
+          landPrice.textContent =  `Price : Rs.${land.price}` || 'N/A';
+          landTime.textContent = `No of Years : ${land.time} Years` || "N/A";
+
+          if (land.rented) {
+            rentButton.disabled = true;
+            message.textContent = 'This land is already rented.';
+          }
+        })
+        .catch(err => {
+          message.textContent = err.message;
+          rentButton.disabled = true;
+        });
+    }
+
+    rentButton.addEventListener('click', () => {
+      rentButton.disabled = true;
+      message.textContent = 'Processing...';
+
+      fetch(`/rent/${landId}`, { method: 'POST' })
+        .then(res => {
+          if (!res.ok) return res.json().then(data => Promise.reject(data.error));
+          return res.json();
+        })
+        .then(data => {
+          message.textContent = data.message;
+          // Redirect after 2 seconds
+          setTimeout(() => {
+            window.location.href = '/thank.html';
+          }, 2000);
+        })
+        .catch(err => {
+          message.textContent = 'Error: ' + err;
+          rentButton.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>

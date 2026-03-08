@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet">
+  <title>Land Rental Platform</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f1f1;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2e7d32;
+    }
+
+    #search-form {
+      margin-bottom: 20px;
+    }
+
+    #search-input, #filter-type, #price-filter {
+      padding: 10px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    #land-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      text-align: left;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: #1b5e20;
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #388e3c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .cont1 {
+      height: 100vh;
+      width: auto;
+      background-image: url('https://i.ibb.co/Xxtm49GQ/picture-jpeg.jpg');
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .contblur{
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.26);
+      z-index: 10;
+    }
+
+    .cont2 {
+      height: 110vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .grncont1 {
+      height: 700px;
+      width: 800px;
+      background-color: #0d7d03;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border: 20px 0 0 0;
+    }
+
+    .blc1,
+    .blc2,
+    .blc3,
+    .blc4,
+    .blc5,
+    .blc6{
+      height: 275px;
+      width: 275px;
+      background-color: black;
+      position: absolute;
+      z-index: 2;
+      border-radius: 20px;
+      background-size: cover;
+      border: 1px solid black;
+    }
+
+    .blc1{ 
+      top:300px; 
+      left: 1135px;
+      background-image: url('https://businesseconomics.in/sites/default/files/field/image/SAVE_20200831_113753.jpg');}
+    .blc2{
+      top:400px; 
+      left:220px;
+      background-image: url('https://img.freepik.com/premium-photo/artificial-forest-plantation-avenues-trees-toledo-castilla-la-mancha-spain_27525-10732.jpg');
+    }
+    .blc3{ 
+      top: 500px; 
+      left: 525px; 
+      background-image: url('https://th.bing.com/th/id/OIP.5cIm1J3PhRCbm1xsu2InfwHaE8?rs=1&pid=ImgDetMain');
+    }
+    .blc4{ 
+      top: 195px; left: 525px;
+      background-image: url('https://img.staticmb.com/mbcontent/images/uploads/2023/2/conversion-of-agricultural-land-to-other-land-use.jpg'); 
+    }
+    .blc5{ top:70px; left: 830px;
+      background-image: url('https://images.squarespace-cdn.com/content/v1/5ede967552d8a91f74ef04ef/1591851702070-5V5KU44GNFIBZFVBWN6C/Commercial+Land+-+Commercial+Property+Connect'); 
+    }
+    .blc6{ 
+      top:375px; left: 830px; 
+      background-image: url('https://th.bing.com/th/id/OIP.gDdcBXqZNfY1eDi254zX3gHaE6?rs=1&pid=ImgDetMain');}
+
+    .txtct1 {
+      height: 300px;
+      width: 600px;
+      padding-left: 30px;
+      position: absolute;
+      display: grid;
+      grid-template-rows: 1.5fr 1.5fr 1fr;
+      top:0;
+      left: 0;
+    }
+
+    .c1, .c2, .c3 {
+      height:auto;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .c2 {
+      margin-top: -20px;
+      text-align: left;
+    }
+
+    .c3 {
+      justify-content: left;
+    }
+
+    v {
+      font-size: 40px;
+      color: black;
+      font-weight: 900;
+    }
+
+    v1 {
+      font-size: 25px;
+      color: black;
+      font-weight: 200;
+      font-family: 'Itim', sans-serif;
+    }
+
+    #bc1 {
+      width: 200px;
+      height: 50px;
+      background-color:#21ca12;
+      border-radius: 50px;
+      border: none;
+    }
+
+    .subcont {
+      height: 500px;
+      width: auto;
+      background-color: black;
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    
+    }
+
+    .box1 {
+      background-color: white;
+      width: auto;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+    
+    .box2{
+      height: auto;
+      width: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .boximg{
+      height: 500px;
+      width: 500px;
+      background-image: url('https://i.ibb.co/qMbrSHhJ/Apartment-rent-bro.png');
+      background-size: cover;
+    }
+
+    .boxbtn {
+      height: 50px;
+      width: 200px;
+      border-radius: 30px;
+      background-color:#21ca12;
+      cursor :pointer;
+      border: none;
+    }
+
+    .btnuser{
+       padding: 10px 20px; 
+        font-size: 16px; 
+        background-color: #21ca12; 
+        border: none; 
+        border-radius: 25px; 
+        color: white; 
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    wtxt1 {
+      font-size: 45px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: white;
+    }
+    
+    .welcome{
+      height: 200px;
+      width: auto;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      margin-top: 200px;
+    }
+    
+    wtxt2{
+      font-family: 'Itim', sans-serif;
+      font-size: 35px;
+      color: white;
+      font-weight: 500;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div class="cont1">
+    <div class="welcome"></div>
+    <div class="contblur">
+      <div class="welcome">
+        <wtxt1>Welcome, <span id="name"></span> to Acres! </wtxt1><br><br>
+        <wtxt2>Scroll down to explore the limitless potential of land and discover opportunites that <br>shape your world.</wtxt2></div>
+      </div>
+    
+  </div>
+
+  <!-- User Profile Button -->
+  <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+    <a href="user.html">
+      <button class="btnuser">User Profile</button>
+    </a>
+  </div>
+
+  <div class="cont2">
+    <div class="grncont1"></div>
+    <div class="blc1"></div>
+    <div class="blc2"></div>
+    <div class="blc3"></div>
+    <div class="blc4"></div>
+    <div class="blc5"></div>
+    <div class="blc6"></div>
+    <div class="txtct1">
+      <div class="c1"><v>Versatile Land Options<v></div>
+      <div class="c2"><v1>
+        Discover spaces that adapt to your needs - from farming to commercial use. Flexible,reliable and ready for your vision to take root</v1></div>
+      <div class="c3"><button id="bc1"><v1>Explore</v1></button></div>
+    </div>
+  </div>
+
+  <h1>Available Lands for Rent</h1>
+
+  <!-- Search and Filter -->
+  <form id="search-form">
+    <input type="text" id="search-input" placeholder="Search..." required />
+    <select id="filter-type">
+      <option value="title">Title</option>
+      <option value="place">Place</option>
+    </select>
+    <select id="price-filter">
+      <option value="all">All Prices</option>
+      <option value="below-10000">Below ₹10,000</option>
+      <option value="10000-25000">₹10,000 – ₹25,000</option>
+      <option value="25000-50000">₹25,000 – ₹50,000</option>
+      <option value="above-50000">Above ₹50,000</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Land Cards -->
+  <div id="land-list"></div>
+
+  <div class="subcont">
+    <div class="box1">
+      <h1>Have an Unused Land ?</h1>
+      <p>Share them let others make them useful...</p>
+      <a href="submit.html"><button class="boxbtn">Submit</button></a>
+    </div> 
+    <div class="box2">
+      <div class="boximg"></div>
+    </div>
+  </div>
+
+  <script>
+    function renderLandCards(lands) {
+      const list = document.getElementById('land-list');
+      lands.forEach(land => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+          <img src="${land.image}" alt="${land.title}">
+          <h2>${land.title}</h2>
+          <h3>${land.place || 'Unknown Place'}</h3>
+          <p>${land.description}</p>
+          <p><strong>Price:</strong> ₹${land.price || 'N/A'}</p>
+          <p><strong>Years:</strong> ${land.time || 'N/A'}</p>
+          <a href="/land.html?id=${land.id}">View Details</a>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    fetch('/user')
+  .then(res => {
+    if (!res.ok) {
+      window.location.href = '/login.html';
+    }
+    return res.json();
+  })
+  .then(user => {
+    document.getElementById('name').textContent = user.name;
+  })
+  .catch(error => console.error('Error fetching user:', error));
+
+
+    function fetchLands(query = '', filterType = 'title', priceRange = 'all') {
+      const list = document.getElementById('land-list');
+      list.innerHTML = '';
+
+      fetch('/api/lands')
+        .then(res => res.json())
+        .then(lands => {
+          let filteredLands = lands.filter(land =>
+            (land[filterType] || '').toLowerCase().includes(query.toLowerCase())
+          );
+
+          filteredLands = filteredLands.filter(land => {
+            const price = parseFloat(land.price || 0);
+            switch (priceRange) {
+              case 'below-10000': return price < 10000;
+              case '10000-25000': return price >= 10000 && price <= 25000;
+              case '25000-50000': return price > 25000 && price <= 50000;
+              case 'above-50000': return price > 50000;
+              default: return true;
+            }
+          });
+
+          renderLandCards(filteredLands);
+        })
+        .catch(error => {
+          console.error('Failed to load dynamic lands:', error);
+        });
+    }
+
+    fetchLands();
+
+    document.getElementById('search-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const query = document.getElementById('search-input').value.trim();
+      const filterType = document.getElementById('filter-type').value;
+      const priceRange = document.getElementById('price-filter').value;
+      fetchLands(query, filterType, priceRange);
+    });
+  </script>
+</body>
+</html>

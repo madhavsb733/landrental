@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet">
+  <title>Acres</title>
+  <style>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    body {
+      margin: 0;
+      background-color: white;
+      font-family: 'Inter', sans-serif;
+    }
+
+    
+.conth1 {
+    height: 95vh;
+    width: 95.1vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    z-index: 10;
+    transform-origin: top left;
+    transition: transform 0.3s ease;
+    color: white;
+    overflow-y: hidden;
+    background-color: transparent;
+}
+
+.conth1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('https://i.ibb.co/ZRs1qkvC/Picsart-25-04-05-19-48-03-516.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px);
+    z-index: -2;
+}
+
+.conth1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: -1;
+}
+    h1, h2, h3, h4 {
+      color: white;
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 900;
+      margin-top: 30px;
+    }
+
+    .txt1 {
+      font-size: 40px;
+      position: absolute;
+      top: -3.3vh;
+      left: 10vw;
+    }
+
+    .txt2, .txt3, .txt4 {
+      font-size: 16px;
+      height: 30px;
+      width: 100px;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      transition: border 0.3s ease;
+    }
+
+    .txt3 {
+      margin-left: 70px;
+    }
+
+    .txt4 {
+      margin-left: 70px;
+    }
+
+    .txt2:hover,
+    .txt3:hover,
+    .txt4:hover {
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .btn1, .btn2 {
+      height: 40px;
+      width: 120px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid white;
+      position: absolute;
+      top: 1.25vh;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .btn1 {
+      background-color: transparent;
+      left: 75vw;
+    }
+
+    .btn2 {
+      background-color: white;
+      left: 85vw;
+    }
+
+    .btn1:hover, .btn2:hover {
+      box-shadow: 0 0 12px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .navbar {
+      height: 70px;
+      width: 100%;
+      background-color: transparent;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .txln {
+      font-size: 20px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .txsu {
+      font-size: 20px;
+      color: black;
+      font-weight: 900;
+    }
+
+    .contact1 {
+      margin-top: 20px;
+      height: 650px;
+      width: 1200px;
+      background-color: red;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      border-radius: 30px;
+    }
+
+    .grid1 {
+      height: 100%;
+      width: 100%;
+      background-color: white;
+      border-radius: 30px 0 0 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .grid2 {
+      height: 100%;
+      width: 100%;
+      background-color: #b8f9c6;
+      border-radius: 0 30px 30px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .impti{
+        height: 90%;
+        width: 90%;
+        background-color: transparent;
+    }
+
+    .impti img{
+        height:100%;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .input-container {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .input-field {
+      height: 25px;
+      width: 400px;
+      padding: 10px;
+      background-color: transparent;
+      border: 1px solid black;
+      margin-left: -62px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      
+    }
+
+    .input-container label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      margin-left: -60px;
+      color: gray;
+      transition: all 0.3s ease-in-out;
+      pointer-events: none;
+      background-color: white;
+      padding: 2px 5px;
+      margin-top:-6px;
+    }
+
+    .input-field:focus + label,
+    .input-field:valid + label {
+      top: 7px;
+      left: 10px;
+      font-size: 14px;
+      color: black;
+      padding: 2px;
+    }
+
+    .input-field:focus {
+      border-color: red;
+      box-shadow: 0 0 6px rgba(0, 0, 255, 0.3);
+    }
+
+    .textfield textarea.input-field {
+      height: 100px;
+      padding-top: 20px;
+    }
+
+    .textfield label {
+      top: 12px;
+      transform: none;
+    }
+
+    .textfield textarea:focus + label,
+    .textfield textarea:valid + label {
+      top: -5px;
+      left: 10px;
+      font-size: 14px;
+      color: black;
+      padding: 2px;
+      background-color: white;
+    }
+    
+    .btc1{
+        height: 50px;
+        width:250px;
+        background-color: black;
+        margin-bottom: 70px;
+        margin-left: 25px;
+        border-radius: 10px;
+        color:white;
+        font-size: 20px;
+        font-weight: 900;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h6{
+        color:black;
+        font-size: 43px;
+        font-weight: 900;
+        margin-bottom: 10px;
+        margin-left: -195px;
+        margin-top: 50px;
+    }
+
+    h7{
+        color: black;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 30px;
+        margin-left: -120px;
+    }
+
+    #contactMessage {
+  position: absolute;
+  bottom: 100px;
+  left: 430px;
+  transform: translateX(-50%);
+  font-size: 18px;
+  font-weight: 600;
+  color: green;
+  background-color: transparent;
+  padding: 8px 15px;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+
+  </style>
+</head>
+<body>
+    <div class="conth1" id="overlay">
+      <div class="navbar">
+        <h1 class="txt1">Acres</h1>
+        <h2 class="txt2"><a href="index.html">Home</a></h2>
+        <h2 class="txt3"><a href="about.html">About</a></h2>
+        <h2 class="txt4"><a href="contact.html">Contact</a></h2>
+        <div class="btn1">
+          <a href="login.html" class="txln">Log in</a>
+        </div>
+        <div class="btn2">
+          <a href="signup.html" class="txsu">Sign up</a>
+        </div>
+      </div>
+  
+      <div class="contact1">
+        <div class="grid1">
+          <h6>Contact us</h6>
+          <h7>Have questions or just want to say haii?<br>Drop us a message!</h7>
+          <form id="contactForm">
+            <div class="input-container">
+              <input type="text" name="email" class="input-field" required />
+              <label>Email or Phone</label>
+            </div>
+  
+            <div class="input-container">
+              <input type="text" name="name" class="input-field" required />
+              <label>Name</label>
+            </div>
+  
+            <div class="input-container textfield">
+              <textarea name="message" class="input-field" required></textarea>
+              <label for="message">Message</label>
+            </div>
+  
+            <button class="btc1" type="submit">Reach out</button>
+            <div id="contactMessage"></div>
+          </form>
+        </div>
+  
+        <div class="grid2">
+          <div class="impti">
+            <img src="https://i.ibb.co/2w86Ty6/Contact-us-bro.png" alt="Contact illustration">
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <script>
+  
+      // Contact form handler
+      const contactForm = document.getElementById('contactForm');
+      const contactMessage = document.getElementById('contactMessage');
+  
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+  
+        const formData = new FormData(contactForm);
+        const data = {
+          email: formData.get('email'),
+          name: formData.get('name'),
+          message: formData.get('message'),
+        };
+  
+        try {
+          const res = await fetch('/contact1', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data),
+          });
+  
+          const result = await res.json();
+          contactMessage.textContent = result.message;
+          contactForm.reset();
+        } catch (err) {
+          contactMessage.textContent = 'Something went wrong. Please try again.';
+          contactMessage.style.color = 'red';
+        }
+      });
+    </script>
+  </body>
+</html>

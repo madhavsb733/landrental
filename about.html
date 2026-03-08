@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Itim&display=swap" rel="stylesheet">
+  <title>Acres</title>
+  <style>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    body {
+      margin: 0;
+      background-color: rgba(255, 255, 255, 0);
+      font-family: 'Inter', sans-serif;
+      height: 4500px;
+      overflow-x: hidden;
+      justify-content: center;
+      display: flex;
+    }
+
+    .conth1 {
+    height: 55vh;
+    width: 96vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    z-index: 10;
+    transform-origin: top left;
+    transition: transform 0.3s ease;
+    color: white;
+    overflow-y: hidden;
+    background-color: transparent;
+}
+
+    .conth1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('https://i.ibb.co/GvcvPGmk/Picsart-25-04-11-15-50-09-555.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px);
+    z-index: -2;
+}
+
+.conth1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: -1;
+}
+
+    a1{
+      font-size: 80px;
+      font-weight: 900;
+    }
+    h1, h2, h3, h4 {
+      color: white;
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 900;
+      margin-top:30px;
+    }
+
+    .txt1 {
+      font-size: 40px;
+      position: absolute;
+      top: -3.3vh;
+      left: 10vw;
+    }
+
+    .txt2, .txt3, .txt4 {
+      font-size: 16px;
+      height: 30px;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      transition: border 0.3s ease;
+    }
+
+    .txt3 {
+      margin-left: 70px;
+    }
+
+    .txt4 {
+      margin-left: 70px;
+    }
+
+    .txt2:hover,
+    .txt3:hover,
+    .txt4:hover {
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .btn1, .btn2 {
+      height: 40px;
+      width: 120px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid white;
+      position: absolute;
+      top: 1.25vh;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .btn1 {
+      background-color: transparent;
+      left: 75vw;
+    }
+
+    .btn2 {
+      background-color: white;
+      left: 85vw;
+    }
+
+    .btn1:hover, .btn2:hover {
+      box-shadow: 0 0 12px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .navbar {
+      height: 70px;
+      width: 100%;
+      background-color: transparent;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .txln {
+      font-size: 20px;
+      color: white;
+      font-weight: 900;
+    }
+
+    .txsu {
+      font-size: 20px;
+      color: black;
+      font-weight: 900;
+    }
+
+    .txtct1{
+        height: 200px;
+        width:600px;
+        position: absolute;
+        top:550px;
+        left:150px;
+    }
+
+    .txtct2{
+        height: 200px;
+        width:600px;
+        position: absolute;
+        top: 575px;
+        right:110px;
+        text-align: center;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'Itim', sans-serif;
+    }
+
+    .line,.line1,.line2{
+        height: 5px;
+        width: 100%;
+        background-color: #99ff8f;
+        position: absolute;
+        top: 780px;
+    }
+    .line1{
+        top: 1665px;
+    }
+    .line2{
+        top: 2735px;
+    }
+    .line3,.line4,.line5{
+      height:3px;
+      width: 250px;
+      position: absolute;
+      top:80px;
+      background-color:#4ced4c;
+    }
+    .line4{
+      background-color: #41a6ee;
+    }
+    .line5{
+      background-color: orange;
+    }
+
+    .smallcont1,
+    .smallcont2,
+    .smallcont3 {
+    height: 120px;
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* horizontal center */
+    align-items: center;       /* vertical center */
+    position: absolute;
+    border:0.5px solid black;
+    border-radius: 30px;
+    top: 850px;
+    box-shadow: -3px 4px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .smallcont2{
+        margin-left: -1000px;
+    }
+
+    .smallcont3{
+        margin-right: -1000px;
+    }
+    .smllr,.smllr1{
+      height: 60px;
+      width: 60px;
+      border-radius: 50px;
+      background-color:#4ced4c;
+      position: absolute;
+      left:15px;
+    }
+    .smllr{
+      background-color: black;
+    }
+    s1{
+      margin-top: 5px;
+      height: 40px;
+      width: 280px;
+      display: flex;
+      align-items: center;
+      margin-left: 80px;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    s2{
+      height: 60px;
+      width: 280px;
+      display: flex;
+      margin-left: 80px;
+      font-size: 18px;
+      font-weight: 400;
+      font-family: 'Itim', sans-serif;
+    }
+
+    ht1,ht2{
+      font-weight: 800;
+      font-size: 68px;
+      color:#21CA12;
+    }
+
+    ht2{
+      color: black;
+    }
+
+    .ptoct{
+      height: 600px;
+      width: 1200px;
+      position: absolute;
+      top: 1050px;
+      display: flex;
+      align-items: center;
+    }
+    .pt1{
+        height: 500px;
+        width: 750px;
+        background-image: url('https://i.pinimg.com/originals/1c/98/0d/1c980d13ce5d022dc54195b6a50662db.jpg');
+        background-size: cover;
+        margin-left: 50px;
+        border-radius: 30px;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .imgcont{
+      margin: 30px;
+      height: 100px;
+      width: 650px;
+      color: white;
+      font-weight: 800;
+      font-size: 30px;
+    }
+    .pt2{
+        height: 325px;
+        width: 515px;
+        position: absolute;
+        right: 50px;
+        border-radius: 30px;
+        border: 5px solid white;
+        background-color: green;
+        z-index: 2;
+    }
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 25px;
+    }
+
+    .ourpt,.ourpt1{
+        height: 100px;
+        width: 400px;
+        position: absolute;
+        top: 1700px;
+        text-align: center;
+    }
+
+    .ourpt1{
+        width: 800px;
+        top:1800px;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 500;
+    }
+    .vspt1,
+    .vspt2,
+    .vspt3,
+    .vspt4,
+    .vspt5,
+    .vspt6{
+        height: 300px;
+        width: 500px;
+        position: absolute; 
+        display: flex;
+        justify-content: center;
+        align-items: center;    
+        flex-direction: column;
+     }
+    .vspt1{
+        top: 1720px;
+        left: 228px;
+    }
+    .vspt2{
+        top: 2050px;
+        
+        left: 228px;
+    }
+    .vspt3{
+        top: 2380px;
+        left: 228px;
+        
+    }
+    .ppd1{
+      height: 300px;
+      width: 300px;
+      background-image: url('https://i.ibb.co/twVYwyMj/IMG-20250413-080224.jpg');
+      background-size: contain;
+    }
+    .ppd2{
+      height: 300px;
+      width: 300px;
+      background-image: url('https://i.ibb.co/hJ3vDXsG/Picsart-25-04-13-08-03-52-068.jpg');
+      background-size: contain;
+    }
+    .ppd3{
+      height: 300px;
+      width: 300px;
+      background-image: url('https://i.ibb.co/F4xtJvR7/Picsart-25-04-13-08-14-47-675.jpg');
+      background-size: contain;
+
+    }
+    .vspt4{
+        top: 1720px;
+        right:215px;
+    }
+    .vspt5{
+        top: 2050px;
+        right:215px;
+    }
+    .vspt6{
+        top: 2380px;
+        right:215px;
+    }
+    .vv1{
+      height: 100px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;  
+      font-size: 50px;
+      font-weight: 800;
+    }
+    .vv2{
+      height: 200px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      font-family: 'Itim', sans-serif;
+      font-size: 23px;
+      font-weight: 500; 
+      text-align: center;
+    }
+
+    .connp1{
+        height: 560px;
+        width: 330px;
+        background-image: url('https://images.pexels.com/photos/983466/pexels-photo-983466.jpeg?auto=compress&cs=tinysrgb&w=600');
+        position: absolute;
+        background-size: cover;
+        top:2800px;
+        left:100px;
+        border-radius: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .connp2{
+        height: 180px;
+        width: 330px;
+        background-image: url('https://images.pexels.com/photos/2804327/pexels-photo-2804327.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+        background-size: cover;
+        position: absolute;
+        top:2800px;
+        left:450px;
+        border-radius: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .connp3{
+        height: 360px;
+        width: 330px;
+        background-image: url('https://images.pexels.com/photos/4525178/pexels-photo-4525178.jpeg?auto=compress&cs=tinysrgb&w=600');
+        position: absolute;
+        background-size: cover;
+        top:3000px;
+        left:450px;
+        border-radius: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+    .connp4{
+        height: 560px;
+        width: 550px;
+        position: absolute;
+        top: 2800px;
+        right:100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .col1{
+        width: 100%;
+        height: 100px;
+        text-align: left;
+        font-size: 36px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+    }
+    .col2{
+        width: 100%;
+        height: 80px;
+        font-weight: 400;
+        font-size: 24px;
+        font-family: 'Itim', sans-serif;
+        display: flex;
+        align-items: center;
+    }
+    .col3{
+        width: 100%;
+        height: 250px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .ulhead{
+        font-size: 22px;
+        font-weight: 800;
+    }
+    .ultxt{
+        font-family: 'Itim', sans-serif;
+        font-size: 20px;
+        font-weight: 500;
+    }
+    li{
+        margin-bottom: 25px;
+        margin-top: 20px;
+    }
+    .newsct{
+        height: 70px;
+        width: 400px;
+        position: absolute;
+        top: 3450px;
+        font-size: 40px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .blogct1,.blogct2{
+        width: 550px;
+        height: 300px;
+        background-color: green;
+        position: absolute;
+        top: 3600px;  
+        border-radius: 20px; 
+    }
+    .blogct1{
+        left: 150px;
+        background-size: contain;
+        background-image: url('https://nltimes.nl/sites/nltimes.nl/files/styles/news_article_full_desktop_2x/public/2020/02/depositphotos_6827181_l-2015.jpg?h=cd3a74ff');
+    }
+    .blogct2{
+        right: 150px;
+        background-image: url('https://extensionaus.com.au/youngfarmersnetwork/wp-content/uploads/sites/16/2021/11/Copy-of-USE-THIS-ONE-extensionAUS-Article-image-template-4-770x314.png');
+    }
+    .nsbtn{
+        height: 30px;
+        width: 120px;
+        background-color: #99ff8f;
+        border-radius: 50px;
+        margin: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .read1,.read2{
+      height: 150px;
+      width:550px;
+      position: absolute;
+      top:3920px;
+      display: grid;
+      grid-template-rows: 1fr 2fr 1fr;
+      justify-content: center;
+    }
+    .read1{
+      left:150px;
+    }
+    .read2{
+      right: 150px;
+    }
+    r1{
+      font-size: 17px;
+      font-weight: 600;
+    }
+    r2{
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .r3{
+      font-size: 18px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      color: #1fd00f;
+
+    }
+    .r3:hover{
+      color: red;
+    }
+    .footer{
+      height: 400px;
+      width: 100%;
+      background-color: black;
+      position: absolute;
+      top:4150px
+    }
+
+  </style>
+</head>
+<body>
+  <div class="conth1" id="overlay">
+    <div class="navbar">
+      <h1 class="txt1">Acres</h1>
+      <h2 class="txt2"><a href="index.html">Home</a></h2>
+      <h2 class="txt3">About</h2>
+      <h2 class="txt4"><a href="contact.html">Contact</a></h2>
+      <div class="btn1">
+        <a href="login.html" class="txln">Log in</a>
+      </div>
+      <div class="btn2">
+        <a href="signup.html" class="txsu">Sign up</a>
+      </div>
+    </div>
+    <a1>About Us</a1>
+  </div>
+    <div class="txtct1">
+      <ht1>Introduction&nbsp;</ht1>
+      <ht2>to Acres</ht2>
+    </div>
+    <div class="txtct2">
+      <ht3>  At Acres, we are passioate about transforming ideas <br>
+        into digital reality.  With a team of creative minds <br>
+        and strategic thinkers, we craft innovates solution <br>
+        that help business grow in the digital world..</ht3>
+    </div>
+    <div class="line"></div>  
+    <div class="smallcont1">
+      <div class="smllr"></div>
+      <s1>Flexible & Affordable</s1>
+      <s2>We ensure safe and reliable 
+        agreements.</s2>
+    </div>
+    <div class="smallcont2">
+      <div class="smllr1"></div>
+      <s1>Secure Transactions</s1>
+      <s2>Pay for what you need when 
+        you need it. No hidden fees!.</s2>
+    </div>
+    <div class="smallcont3">
+      <div class="smllr1"></div>
+      <s1>Flexible Rentals</s1>
+      <s2>Rent land on your terms, whether 
+        for days, months, or years.</s2>
+    </div>
+    <div class="ptoct">
+      <div class="pt1">
+        <div class="imgcont">
+          Transform idle land into a living vision — <br>
+          a space that grows, thrives, and <br>serves a new purpose.</div>
+      </div>
+      <div class="pt2">
+        <video autoplay muted loop class="bg-video">
+          <source src="https://d16vp09nqvosj7.cloudfront.net/w3f638%2Ffile%2F7f9bd829ecd1ff9df4e95da6b3375729_ab96267612996ca2bfcbaf5f6682e442.mp4?response-content-disposition=inline%3Bfilename%3D%227f9bd829ecd1ff9df4e95da6b3375729_ab96267612996ca2bfcbaf5f6682e442.mp4%22%3B&response-content-type=video%2Fmp4&Expires=1748879239&Signature=F~luu9UMpI2wWqpr1B2HkCHX7im7MZEKf4n3zxaJeaJ6jd2JHYSxL58Fs3wxVekZw60-L30u5yBZyBx~4uUygzLv4BNLyKnegeeh4BpGs03ESHYWkllXHkwJsBexSoz1Pa~u08aeO3o4a~ZSjTjz51K2V1SQK9GAQjv70Li1ry7ZeXgmOX8YkKCApanSrHuAcyvwsw0I13gTNlSQXpqF178~BzqsrGX4Q9OkDFUz~2lMA4dTptnET-Isf7S-pINzoPEyx5f080gctrRN~5Bx2BO4dMrvmN1t6zQwLgFG6y1GvfyRFNiY7LVYZACBggyQ4zOz4aP8rS6sEEYBx0XlUQ__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>      
+    </div>
+    <div class="line1"></div>
+    <div class="vspt1"><div class="ppd1"></div></div>
+    <div class="vspt2">
+      <div class="vv1" style="color: #41a6ee;">Our&nbsp;Vision</div>
+      <div class="line4"></div>
+      <div class="vv2">We envision a future where every unused plot of <br>
+        land becomes a catalyst for growth, opportunity, <br>
+        and community development. Through <br>
+        sustainable practices and inclusive access, we <br>
+        strive to create a thriving ecosystem that benefits <br>
+        people, businesses, and the environment alike.</div>
+    </div>
+    <div class="vspt3"><div class="ppd3"></div></div>
+    <div class="vspt4">
+      <div class="vv1" style="color:#4ced4c;">Our&nbsp;Mision</div>
+      <div class="line3"></div>
+      <div class="vv2">We aim to revolutionize the way land is utilized by <br>
+        connecting landowners and seekers through a <br>
+        secure, transparent, and user-friendly platform. <br>
+        By leveraging technology and innovation, we <br>
+        simplify the land leasing process and empower <br>
+        individuals to make confident, informed decisions.</div>
+    </div>
+    <div class="vspt5"><div class="ppd2"></div></div>
+    <div class="vspt6">
+      <div class="vv1" style="color: orange;">Our&nbsp;Values</div>
+      <div class="line5"></div>
+      <div class="vv2">We prioritize trust, transparency, and innovation, <br>
+        creating a platform that ensures a seamless and <br>
+        reliable experience for all users. Our commitment <br>
+        to sustainability, community, and ethical <br>
+        practices drives us to transform land into valuable <br>
+        resources for growth and opportunity.</div>
+    </div>
+    <div class="line2"></div>
+    <div class="connp1"></div>
+    <div class="connp2"></div>
+    <div class="connp3"></div>
+    <div class="connp4">
+        <div class="col1">Connecting  Landowners and
+        Renters with ease</div>
+        <div class="col2">We help landowners list their space and connect <br>
+            with people who need it-quickly,securely...</div>
+        <div class="col3">
+            <ul>
+                <li>
+                  <span class="ulhead">Fast Listing</span> - 
+                  <span class="ultxt">Get your land online in minutes.</span>
+                </li>
+                <li>
+                  <span class="ulhead">Smart Matching</span> - 
+                  <span class="ultxt">We connect you with right renters.</span>
+                </li>
+                <li>
+                  <span class="ulhead">Trusted Partners</span> - 
+                  <span class="ultxt">Verified users and listings.</span>
+                </li>
+                <li>
+                  <span class="ulhead">Flexible Options</span> - 
+                  <span class="ultxt">Rent for days, months, or years.</span>
+                </li>
+              </ul>
+        </div>
+    </div>
+    <div class="newsct">News&nbsp;&nbsp;and&nbsp;&nbsp;Blogs</div>
+    <div class="blogct1">
+        <div class="nsbtn">News</div>
+    </div>
+    <div class="blogct2">
+        <div class="nsbtn">Blogs</div>
+    </div>
+    <div class="read1">
+      <r1>07 Arpril,2025</r1>
+      <r2>Half of provinces prioritize price over sustainability in agricultural land leasing</r2>
+      <a href="https://nltimes.nl/2025/04/06/half-provinces-prioritize-price-sustainability-agricultural-land-leasing" class="r3" target="_blank">
+        <span>Read more →</span>
+      </a>
+    </div>
+    <div class="read2">
+      <r1>12 Arpril,2025</r1>
+      <r2>Land Lease: A Complete Guide to Leasing Land, Buy or Sell Lands</r2>
+      <a href="https://www.businessinsider.com/personal-finance/mortgages/what-is-a-land-lease" class="r3" target="_blank">
+        <span>Read more →</span>
+      </a>
+    </div>
+    <div class="footer"></div>
+</body>
+</html>
